@@ -20,6 +20,36 @@ export const templates = [
     description: 'Search YouTube and start a short timer',
     lines: ['Search YouTube for lofi music', 'Set a timer for 5 minutes'],
   },
+  {
+    title: 'Meeting prep',
+    description: 'Check your calendar and open notes',
+    lines: ['Visit calendar.google.com', 'Open Notepad'],
+  },
+  {
+    title: 'Budget check',
+    description: 'Open Calculator and a blank scratchpad',
+    lines: ['Open Calculator', 'Open Notepad'],
+  },
+  {
+    title: 'Study sprint',
+    description: 'Research a topic and take notes for 20 minutes',
+    lines: ['Search Wikipedia for solar energy', 'Open Notepad', 'Set a timer for 20 minutes'],
+  },
+  {
+    title: 'Code review',
+    description: 'Check GitHub and set aside 15 minutes',
+    lines: ['Visit github.com', 'Set a timer for 15 minutes'],
+  },
+  {
+    title: 'Drawing break',
+    description: 'Sketch in Paint for ten minutes',
+    lines: ['Open Paint', 'Set a timer for 10 minutes'],
+  },
+  {
+    title: 'Writing hour',
+    description: 'Open a dictionary and write in Notepad',
+    lines: ['Visit dictionary.com', 'Open Notepad', 'Set a timer for 60 minutes'],
+  },
 ];
 export const voices = [
   'Default',
