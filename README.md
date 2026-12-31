@@ -77,6 +77,10 @@ The local parser understands a limited set of English commands. Accessibility su
 
 ## Workflows
 
+Search the ten templates and your session saves by name, description or command. Try `Paint` to find Drawing break. Open a saved workflow and choose **Remove from session** twice to confirm removal (the second button reads **Confirm removal**). Downloaded files stay on disk.
+
+The editor checks command format as you type and counts nonblank steps. A valid format does not guarantee an app is installed or a website is reachable. Review the steps before running.
+
 Type `Open Notepad then wait 2 seconds then type Hello` or open **Workflows**. Edit one command per line, inspect the proposed steps and choose **Run**. Up to eight steps are supported. A wait can last 1 to 10 seconds. Unavailable targets or failed actions stop the sequence. Stop skips future steps but cannot undo commands already sent. Timers continue separately until canceled.
 
 **Draft with AI** sends your goal and any shown attachment to the selected provider after you choose Send. The returned plan has to pass the command parser and local review. Choose **Save in session** for a temporary favorite or **Download JSON** for a plain-text copy. Imported files open in the editor and cannot run on import. Check every destination and keep secrets out of exports.
