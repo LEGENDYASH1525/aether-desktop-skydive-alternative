@@ -2057,13 +2057,40 @@ function flows() {
     }
   };
   row('route', 'Import a workflow', 'Open a local JSON file for review', () => picker.click());
-  for (const f of savedFlows)
-    row('history', f.title, 'Saved · ' + f.lines.length + ' steps', () =>
-      editFlow(f.lines.join('\n'), f.title),
-    );
-  body.append(el('small', 'START WITH A TEMPLATE', 'kicker'));
-  for (const f of templates)
-    row('route', f.title, f.description, () => editFlow(f.lines.join('\n'), f.title));
+  const search = field('Find a workflow', el('input'));
+  search.type = 'search';
+  search.placeholder = 'Search names, descriptions and commands';
+  const results = el('small');
+  results.setAttribute('role', 'status');
+  body.append(results);
+  const entries = [];
+  function section(label, items, saved) {
+    if (!items.length) return;
+    const heading = el('small', label, 'kicker');
+    body.append(heading);
+    for (const f of items) {
+      const item = row(saved ? 'history' : 'route', f.title,
+        saved ? 'Saved · ' + f.lines.length + ' steps' : f.description,
+        () => editFlow(f.lines.join('\n'), f.title, saved ? f : null));
+      entries.push({ heading, item, text: [f.title, f.description, ...f.lines].join(' ').toLowerCase() });
+    }
+  }
+  section('SAVED THIS SESSION', savedFlows, true);
+  section('START WITH A TEMPLATE', templates, false);
+  search.oninput = () => {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    for (const { heading } of entries) heading.hidden = true;
+    for (const { heading, item, text } of entries) {
+      const match = text.includes(query);
+      item.style.display = match ? '' : 'none';
+      if (match) {
+        heading.hidden = false;
+        count++;
+      }
+    }
+    results.textContent = !query ? '' : count ? count + ' found' : 'No matches. Try a shorter search.';
+  };
   if (savedFlows.length)
     body.append(
       button('Remove saved workflows', () => {
@@ -2073,7 +2100,7 @@ function flows() {
       }),
     );
 }
-function editFlow(text = '', title = '') {
+function editFlow(text = '', title = '', saved = null) {
   wide('Build a workflow');
   const name = field('Name', el('input'));
   name.maxLength = 42;
@@ -2089,6 +2116,9 @@ function editFlow(text = '', title = '') {
     'Try “Open Notepad” or “Search YouTube for piano”. Use Wait 2 seconds between slower steps.',
   );
   body.append(hint);
+  const status = el('small');
+  status.setAttribute('role', 'status');
+  body.append(status);
   const read = () =>
     compileSteps(
       editor.value
@@ -2096,7 +2126,30 @@ function editFlow(text = '', title = '') {
         .map((s) => s.trim())
         .filter(Boolean),
     );
+  editor.oninput = () => {
+    if (!editor.value.trim()) {
+      status.textContent = '0 of 8 steps';
+      return;
+    }
+    try {
+      status.textContent = read().length + ' of 8 steps · Command format checked';
+    } catch (e) {
+      status.textContent = e.message;
+    }
+  };
+  editor.oninput();
   const group = el('div', null, 'inlineActions');
+  if (saved) {
+    const remove = button('Remove from session', () => {
+      if (remove.textContent !== 'Confirm removal') {
+        remove.textContent = 'Confirm removal';
+        return;
+      }
+      savedFlows = savedFlows.filter((f) => f !== saved);
+      flows();
+    });
+    group.append(remove);
+  }
   group.append(
     button('Save in session', () => {
       try {
